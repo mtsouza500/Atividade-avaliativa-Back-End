@@ -1,0 +1,9 @@
+fastapi==0.109.0 # o framework principal e moderno, e essa versão é compatível com o Python 3.12
+uvicorn==0.27.0.post1 # servidor ASGI recomendado para rodar aplicações FastAPI
+sqlalchemy==2.0.25 # permite conversar com banco de dados PostgreSQL usando python
+psycopg2-binary==2.9.9 # driver para conectar o SQLAlchemy ao PostgreSQL
+alembic==1.13.1 # ferramenta de migração de banco de dados para SQLAlchemy
+pydantic==2.5.3 # biblioteca de validação de dados, usada para definir os modelos de dados da aplicação
+pydantic-settings==2.1.0 # extensão  usada para ler arquivos .env e configurar variáveis de ambiente
+pytest==8.0.0 # framework de testes para Python, usado para escrever e rodar testes automatizados
+httpx==0.26.0 # usado junto com pytest para fazer requisições HTTP e testar as rotas da API

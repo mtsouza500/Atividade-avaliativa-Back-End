@@ -1,0 +1,48 @@
+version: '3.8' # versão do arquivo
+
+services:
+
+  # \------------Serviço 1: A API (construída pelo Dockerfile)--------------/
+  
+  api:
+    build: . # pede pro docker procurar o arquivo "Dockerfile" na pasta atual (.)
+    ports:
+      - "8000:8000" # mapeia a porta: "porta do seu pc : porta do container"
+    volumes:
+      - .:/app  
+      # cria meio que um "espelho" entre a pasta do seu PC e a do container.
+    env_file:
+      - .env # carrega as senhas e variáveis ocultas
+    depends_on:
+      - db # diz que a API só deve iniciar DEPOIS que o banco de dados (db) já estiver rodando
+
+  
+  # \------------SERVIÇO 2: O Banco de Dados (PostgreSQL)--------------/
+
+  db:
+    image: postgres:15-alpine # baixa uma imagem oficial do Postgres já pronta. "alpine" é uma versão minúscula do Linux
+    ports:
+      - "5432:5432" # porta padrão do Postgres
+    environment:
+      # criação das credenciais iniciais do banco de dados na hora que ele nasce
+      POSTGRES_USER: vetuser
+      POSTGRES_PASSWORD: vetpassword
+      POSTGRES_DB: vetclinic
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # Bancos de dados em containers são apagados quando o container morre.
+      # Esse volume salva os dados no seu disco rígido real para você não perder os registros quando for reiniciar o pc
+
+
+  # \------------SERVIÇO 3: Adminer (Interface Gráfica do Banco)--------------/
+  
+  adminer: 
+    image: adminer
+    ports:
+      - "8080:8080" #  para acessar no navegador e vê as tabelas do banco visualmente
+    depends_on:
+      - db
+
+# Declarado o volume persistente do banco de dados aqui no final
+volumes:
+  postgres_data:
