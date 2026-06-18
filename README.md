@@ -34,7 +34,7 @@ API RESTful para gerenciamento de clínicas veterinárias. Desenvolvida com Pyth
 
 ## 🩺 Sobre o Projeto
 
-A **API Clínica Veterinária** é um sistema back-end RESTful desenvolvido para apoiar a rotina de uma clínica veterinária, centralizando o cadastro de tutores e animais e servindo como base para a gestão completa de atendimentos, internações e prescrições médicas.
+A **API Clínica Veterinária** é um sistema back-end RESTful desenvolvido para apoiar a rotina de uma clínica veterinária, através de uma estudante de Medicina Veterinaria, pude realizar diversos e separar diversos aspectos necessários dentro de uma clínica. Nesse projeto se está centralizando o cadastro de tutores e animais e servindo como base para a gestão completa de atendimentos, internações e prescrições médicas.
 
 O projeto foi desenvolvido como trabalho acadêmico com foco em aplicar, na prática, conceitos sólidos de engenharia de software: arquitetura em camadas, modelagem relacional de dados, versionamento de schema de banco de dados e containerização de ambientes de desenvolvimento.
 
